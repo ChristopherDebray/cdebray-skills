@@ -1,0 +1,52 @@
+{
+  "name": "cdebray-skills",
+  "description": "Plugin to document professional realisations and generate CV update proposals. Supports Obsidian and Notion.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Christopher Debray"
+  },
+  "userConfig": {
+    "obsidian_realisations_folder": {
+      "type": "string",
+      "title": "Obsidian — Realisations folder",
+      "description": "Obsidian path to the folder containing realisation notes (e.g. Work/Realisations). Empty = Obsidian realisations disabled.",
+      "default": "Realisations"
+    },
+    "realisations_default_note": {
+      "type": "string",
+      "title": "Default note name",
+      "description": "Name of the note used when no argument is passed (without .md). E.g. 'Note 1'. Used for both Obsidian and Notion.",
+      "default": "Note 1"
+    },
+    "obsidian_cv_content_file": {
+      "type": "string",
+      "title": "Obsidian — CV file (read-only)",
+      "description": "Obsidian path to the current CV file. Never modified directly. E.g. cvcontent. Empty = Obsidian CV skill disabled.",
+      "default": "cvcontent"
+    },
+    "obsidian_cv_prop_file": {
+      "type": "string",
+      "title": "Obsidian — CV proposals file",
+      "description": "Obsidian path to the file where CV update proposals are appended. E.g. cvcprop. Empty = Obsidian CV skill disabled.",
+      "default": "cvcprop"
+    },
+    "notion_realisations_parent_id": {
+      "type": "string",
+      "title": "Notion — Realisations parent page",
+      "description": "ID of the parent Notion page holding realisation notes as child pages (Note 1, Note 2…). Empty = Notion realisations disabled.",
+      "default": ""
+    },
+    "notion_cv_content_id": {
+      "type": "string",
+      "title": "Notion — CV content page (read-only)",
+      "description": "ID of the Notion page holding the current CV. Never modified directly. Empty = Notion CV skill disabled.",
+      "default": ""
+    },
+    "notion_cv_prop_id": {
+      "type": "string",
+      "title": "Notion — CV proposals page",
+      "description": "ID of the Notion page where CV update proposals are appended. Empty = Notion CV skill disabled.",
+      "default": ""
+    }
+  }
+}
