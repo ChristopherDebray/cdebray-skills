@@ -1,0 +1,46 @@
+{
+  "name": "cdebray-communications",
+  "description": "Plugin for generating business communications from PRs/MRs and documenting business rules.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Christopher Debray"
+  },
+  "userConfig": {
+    "outline_rules_parent_id": {
+      "type": "string",
+      "title": "Outline — Business rules parent folder",
+      "description": "ID or urlId of the parent document grouping business rules (e.g. 'business-rules-XTecuad3uI'). Empty = business-doc Outline skill disabled.",
+      "default": ""
+    },
+    "outline_template_doc_id": {
+      "type": "string",
+      "title": "Outline — Business rule template page",
+      "description": "ID or urlId of the _Template page used as scaffold (e.g. '_template-17CimSBjNp'). Empty = business-doc Outline skill disabled.",
+      "default": ""
+    },
+    "notion_rules_parent_id": {
+      "type": "string",
+      "title": "Notion — Business rules parent page/database",
+      "description": "ID of the parent Notion page or database grouping business rules (e.g. '1a2b3c4d-...'). Empty = business-doc Notion skill disabled.",
+      "default": ""
+    },
+    "notion_template_page_id": {
+      "type": "string",
+      "title": "Notion — Business rule template page",
+      "description": "ID of the Notion page used as scaffold (e.g. '5e6f7a8b-...'). Empty = business-doc Notion skill disabled.",
+      "default": ""
+    },
+    "git_platform": {
+      "type": "string",
+      "title": "Git platform (PR/MR)",
+      "description": "Platform used for PRs/MRs: 'auto' (detect from URL or remote), 'github' (force gh CLI), 'gitlab' (force glab CLI).",
+      "default": "auto"
+    },
+    "deployment_message_template_path": {
+      "type": "string",
+      "title": "Deployment message template file",
+      "description": "Absolute path to the markdown file used as the deployment message template (e.g. '/home/user/templates/deployment.md'). The skill reads this file and fills it with the compiled changes. Required for the pr-communication skill.",
+      "default": ""
+    }
+  }
+}
