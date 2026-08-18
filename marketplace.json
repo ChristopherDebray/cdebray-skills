@@ -1,0 +1,22 @@
+{
+  "name": "cdebray",
+  "description": "Personal Claude Code plugins by Christopher Debray — professional work tracking, CV management, and developer communications.",
+  "owner": {
+    "name": "Christopher Debray",
+    "url": "https://github.com/ChristopherDebray"
+  },
+  "plugins": [
+    {
+      "name": "cdebray-realisations",
+      "source": "./plugins/cdebray-realisations",
+      "description": "Documents professional realisations in Obsidian or Notion and generates CV update proposals.",
+      "category": "productivity"
+    },
+    {
+      "name": "cdebray-communications",
+      "source": "./plugins/cdebray-communications",
+      "description": "Generates business communications from PRs/MRs and documents business rules in Outline or Notion.",
+      "category": "productivity"
+    }
+  ]
+}
