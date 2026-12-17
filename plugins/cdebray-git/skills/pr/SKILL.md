@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Crée une Pull Request vers la branche d'intégration - vérifie la branche, lance les tests du projet, génère une description en français (Problème / Solution / Implémentation / Recette / Patch note) et ouvre la PR via gh. Utilise ce skill quand l'utilisateur veut "ouvrir une PR", "créer une pull request", "soumettre pour review", "pousser ma branche".
+description: Crée, met à jour ou merge une Pull Request vers la branche d'intégration - vérifie la branche, lance les tests du projet, génère une description en français (Problème / Solution / Implémentation / Recette / Patch note) et ouvre la PR via gh. Utilise ce skill quand l'utilisateur veut "ouvrir une PR", "créer une pull request", "soumettre pour review", "pousser ma branche", "merger la PR".
 ---
 
 # Pull Request
@@ -31,10 +31,27 @@ Dans la suite, `<base>` et `<prod>` désignent ces deux valeurs. Si elles sont i
 7. **Créer** : écrire la description dans un fichier temporaire (`mktemp`), puis
 
 ```bash
-gh pr create --base <base> --title "<type>(<scope>): <description en anglais>" --body-file <fichier>
+gh pr create --base <base> --title "<type>(<scope>): <résumé en français>" --body-file <fichier>
 ```
 
 Afficher l'URL.
+
+Une PR = un sujet relisable : séparer ce qui ne demande pas le même niveau d'attention (code tiers, code du projet). Aucune mention de Claude ou d'une IA dans le titre ou la description.
+
+## Merger
+
+Seulement sur demande explicite :
+
+```bash
+gh pr merge <numéro> --rebase --delete-branch
+git switch <base> && git pull --ff-only
+```
+
+`--rebase` garde un historique linéaire et les messages de commit tels quels. Si `pull --ff-only` échoue, ne rien forcer : analyser la divergence. Ne jamais appliquer `--rebase` à une PR de `<base>` vers `<prod>` (voir `cdebray-git:mep`).
+
+## Modifier une PR
+
+`gh pr edit <numéro> --body-file <fichier>`. En cas d'erreur GraphQL « Projects (classic) » : `gh api -X PATCH 'repos/{owner}/{repo}/pulls/<numéro>' -F body=@<fichier>`.
 
 ## Template (en français)
 

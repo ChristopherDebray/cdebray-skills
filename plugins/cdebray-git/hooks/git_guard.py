@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """PreToolUse hook: blocks dangerous git operations run through the Bash tool.
 
-Blocks --no-verify, direct pushes to protected branches, and secret files passed
-to `git add` / `git commit`. Protected branches come from the "git" section of
+Blocks --no-verify, direct pushes to protected branches, secret files passed
+to `git add` / `git commit`, and AI attribution in commits, pull requests and
+issues (a message passed through a file is not inspected). Protected branches come from the "git" section of
 the project's .claude/project.json (base_branch, prod_branch).
 
 Exit 0 lets the command run; exit 2 blocks it and shows stderr to Claude.
@@ -23,6 +24,10 @@ SECRET_FILE = re.compile(
     r"|(^service.?account.*\.json$)|(^id_(rsa|ed25519|ecdsa)$)|(kubeconfig$)"
 )
 ENV_EXAMPLE = re.compile(r"^\.env(\..+)?\.(example|sample|template|dist)$")
+ATTRIBUTION = re.compile(
+    r"co-authored-by:\s*claude|generated with \[?claude|noreply@anthropic\.com", re.IGNORECASE
+)
+GH_WRITE = re.compile(r"(^|[;&|(\n])\s*gh\s+(pr|issue|api|release)\b")
 # git options placed before the subcommand that consume the next token
 GLOBAL_WITH_VALUE = {"-C", "-c", "--git-dir", "--work-tree", "--namespace"}
 # commit options whose value is free text, not a path
@@ -126,7 +131,17 @@ def skips_hooks(subcommand, args):
     return subcommand == "commit" and any(re.match(r"-[aeqsv]*n", a) for a in args)
 
 
+def has_attribution(command):
+    # Search the whole command: heredoc message bodies are part of it.
+    writes = GH_WRITE.search(command) or any(
+        subcommand in {"commit", "merge", "tag"} for _, subcommand, _ in git_invocations(command)
+    )
+    return bool(writes and ATTRIBUTION.search(command))
+
+
 def violation(command, cwd):
+    if has_attribution(command):
+        return "no AI attribution in commits, pull requests or issues. Remove that line."
     for directory, subcommand, args in git_invocations(command):
         repo = str(Path(cwd) / directory) if directory else cwd
         if subcommand in {"commit", "push", "merge"} and skips_hooks(subcommand, args):
@@ -153,7 +168,7 @@ def main():
         command = payload["tool_input"]["command"]
     except (ValueError, KeyError, TypeError):
         return 0
-    if payload.get("tool_name") != "Bash" or "git" not in command:
+    if payload.get("tool_name") != "Bash" or not re.search(r"\b(git|gh)\b", command):
         return 0
     message = violation(command, payload.get("cwd") or ".")
     if message:

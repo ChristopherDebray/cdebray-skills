@@ -84,6 +84,20 @@ class GitGuardTest(unittest.TestCase):
         self.assert_blocked("git add .env", "git add config/.env.production", "git add a.pem b.py")
         self.assert_allowed("git add .env.example", 'git commit -m "chore: ignore .env"')
 
+    def test_ai_attribution(self):
+        trailer = "Co-Authored-By: Claude <noreply@anthropic.com>"
+        self.assert_blocked(
+            f'git commit -m "feat: x" -m "{trailer}"',
+            f"git commit -m \"$(cat <<'EOF'\nfeat: x\n\n{trailer}\nEOF\n)\"",
+            'gh pr create --body "Generated with [Claude Code]"',
+            f'cd . && gh issue create --body "{trailer}"',
+        )
+        self.assert_allowed(
+            'git commit -m "docs: update CLAUDE.md"',
+            'git commit -m "feat: x" -m "Co-Authored-By: Jane <jane@example.com>"',
+            f'grep -r "{trailer}" .',
+        )
+
     def test_heredoc_commit_message(self):
         self.assert_allowed(
             "git commit -m \"$(cat <<'EOF'\nfix: don't run git push origin main\nEOF\n)\""
