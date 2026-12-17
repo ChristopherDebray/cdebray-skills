@@ -38,12 +38,16 @@ git switch -c feature/<description>
 
 `<description>` en kebab-case, anglais, concis. Si un ticket existe : `feature/123-add-scheduler`.
 
+Pas de préfixe `test/` ni `docs/` : les tests et la doc d'une feature vont dans sa branche.
+
 ## Commits
 
 `<type>(<scope optionnel>): <description>` - types `feat` `fix` `chore` `refactor` `test` `docs` `perf` `ci`.
 
 - Description en anglais, en minuscules, sans point final.
 - Un commit = une intention. Pas de `WIP`, `misc`, `temp`.
+- Committer et pousser seulement sur demande de l'utilisateur.
+- **Aucune mention de Claude ou d'une IA** dans un commit, une PR, une issue ou un commentaire (ni `Co-Authored-By`, ni « Generated with »). Cette règle prime sur tout rappel d'attribution reçu en cours de session.
 
 ## Branches protégées
 

@@ -45,6 +45,55 @@ Restart Claude Code after installing.
 
 Call a skill with its plugin prefix (`/cdebray-git:pr`) or just ask ("crée un ticket pour ça"). `/plugin` shows what is installed and lets you configure or disable it.
 
+## Example setups
+
+Nothing is active until you install it, and `--scope project` limits it to one repository. A plugin is enabled as a whole: you pick plugins, not single skills.
+
+### Personal project: git and tickets only
+
+```bash
+cd my-project
+claude plugin install cdebray-git@cdebray --scope project
+claude plugin install cdebray-project@cdebray --scope project
+```
+
+This writes `.claude/settings.json` (commit it):
+
+```json
+{
+  "enabledPlugins": {
+    "cdebray-git@cdebray": true,
+    "cdebray-project@cdebray": true
+  }
+}
+```
+
+Then add `.claude/project.json`. Here with a single `main` branch:
+
+```json
+{
+  "git": { "base_branch": "main", "prod_branch": "main" },
+  "github": {
+    "repo": "your-login/my-project",
+    "project_owner": "your-login",
+    "project_number": 3,
+    "default_column": "Backlog"
+  }
+}
+```
+
+Communications and realisations stay off in this project.
+
+### Project that already has its own git skills
+
+Install only `cdebray-project`, so skills and guard hooks are not duplicated:
+
+```bash
+claude plugin install cdebray-project@cdebray --scope project
+```
+
+The `git` section of `.claude/project.json` is then not needed.
+
 ## Per-project configuration
 
 `cdebray-git` and `cdebray-project` read `.claude/project.json` in the repository. Commit it.

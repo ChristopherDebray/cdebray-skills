@@ -39,6 +39,8 @@ Si `gh pr create` échoue sur une erreur GraphQL « Projects (classic) » :
 
 7. Afficher l'URL et rappeler de vérifier la CI avant de merger.
 
+Merger seulement sur demande, avec `gh pr merge <numéro> --merge` : un rebase ou un squash ferait diverger `<base>` et `<prod>`. Ne pas supprimer `<base>`. Aucune mention de Claude ou d'une IA dans la MEP.
+
 ## Template (en français)
 
 Supprimer les sections vides, sauf Breaking Changes et Tests.
