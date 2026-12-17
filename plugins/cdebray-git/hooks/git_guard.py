@@ -64,7 +64,17 @@ def git_invocations(command):
     except ValueError:
         return
     segment = []
+    skip_target = False
     for token in [*tokens, "\n"]:
+        if skip_target:
+            skip_target = False
+            continue
+        # Redirections are not arguments: drop the operator, its fd and its target.
+        if token and set(token) <= SEPARATORS and set(token) & set("<>"):
+            if segment and segment[-1].isdigit():
+                segment.pop()
+            skip_target = True
+            continue
         if token and set(token) <= SEPARATORS:
             if "git" in segment:
                 rest = segment[segment.index("git") + 1 :]
@@ -85,6 +95,8 @@ def git_invocations(command):
 def pushed_branches(args, cwd):
     positional = [a for a in args if not a.startswith("-")]
     refspecs = positional[1:]  # the first positional is the remote
+    if not refspecs and "--tags" in args:
+        return []
     if not refspecs:
         return [git(cwd, "branch", "--show-current")]
     branches = []
@@ -107,13 +119,21 @@ def secret_paths(args):
                 yield arg
 
 
+def skips_hooks(subcommand, args):
+    if "--no-verify" in args:
+        return True
+    # "-n" means --no-verify for commit only, possibly bundled as in "-anm".
+    return subcommand == "commit" and any(re.match(r"-[aeqsv]*n", a) for a in args)
+
+
 def violation(command, cwd):
     for directory, subcommand, args in git_invocations(command):
         repo = str(Path(cwd) / directory) if directory else cwd
-        no_verify = "--no-verify" in args or (subcommand == "commit" and "-n" in args)
-        if subcommand in {"commit", "push", "merge"} and no_verify:
+        if subcommand in {"commit", "push", "merge"} and skips_hooks(subcommand, args):
             return "--no-verify is forbidden. Fix the failing git hook instead of skipping it."
         if subcommand == "push":
+            if "--all" in args or "--mirror" in args:
+                return "'git push --all/--mirror' would push protected branches."
             protected = protected_branches(repo)
             for branch in pushed_branches(args, repo):
                 if branch in protected:

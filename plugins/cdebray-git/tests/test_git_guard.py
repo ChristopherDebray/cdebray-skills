@@ -59,6 +59,16 @@ class GitGuardTest(unittest.TestCase):
         self.git("switch", "-q", "-c", "feature/x")
         self.assert_allowed("git push")
 
+    def test_redirections_do_not_hide_the_branch(self):
+        self.assert_blocked("git push origin 2>&1", "git push 2>/dev/null", "git push origin main>log")
+
+    def test_push_all_and_tags(self):
+        self.assert_blocked("git push --all", "git push --mirror origin")
+        self.assert_allowed("git push --tags", "git push origin --tags")
+
+    def test_combined_no_verify_flag(self):
+        self.assert_blocked("git commit -nm x", "git commit -anm x")
+
     def test_project_config_sets_protected_branches(self):
         config = self.repo / ".claude" / "project.json"
         config.parent.mkdir()
