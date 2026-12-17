@@ -1,46 +1,101 @@
-# cdebray-claude-plugins
+# cdebray-skills
 
 Personal Claude Code plugin monorepo by Christopher Debray. One repo,
 multiple plugins installable independently via the same marketplace.
 
 ## Available plugins
 
-| Plugin | Role | Folder |
+| Plugin | Role | Skills |
 |---|---|---|
-| `cdebray-realisations` | Documents professional realisations in Obsidian or Notion and generates CV update proposals | [`plugins/cdebray-realisations`](./plugins/cdebray-realisations) |
-| `cdebray-communications` | Generates business communications from PRs/MRs and documents business rules in Outline or Notion | [`plugins/cdebray-communications`](./plugins/cdebray-communications) |
+| [`cdebray-git`](./plugins/cdebray-git) | Git flow, PRs, releases, git guard hook | `git-flow`, `pr`, `mep` |
+| [`cdebray-project`](./plugins/cdebray-project) | Project management | `github-issue` |
+| [`cdebray-communications`](./plugins/cdebray-communications) | Deployment messages and business rules | `pr-communication`, `business-documentation` |
+| [`cdebray-realisations`](./plugins/cdebray-realisations) | Work log and CV proposals | `realisations`, `realisations-cv` |
 
-Each plugin has its own README in its folder, with its specific configuration and prerequisites.
+One repository holds them all: `.claude-plugin/marketplace.json` lists each plugin and its folder. Each one installs, enables and versions on its own.
 
 ## Installation
 
-### 1. Register the marketplace source (once per machine)
+### 1. Register the marketplace (once per machine)
 
 ```bash
-claude plugin marketplace add ChristopherDebray/cdebray-claude-plugins
+claude plugin marketplace add ChristopherDebray/cdebray-skills
 ```
 
-### 2. Install a specific plugin
+### 2. Install only what a project needs
+
+From the project folder:
 
 ```bash
-claude plugin install cdebray-realisations@cdebray
+claude plugin install cdebray-git@cdebray --scope project
+claude plugin install cdebray-project@cdebray --scope project
 ```
 
-Replace `cdebray-realisations` with the desired plugin name — see the table above.
-Each plugin installs and configures independently from the others, even though they share the same repo.
+| `--scope` | Effect |
+|---|---|
+| `project` | Enabled for this repository, recorded in `.claude/settings.json` (committed, shared) |
+| `local` | Enabled for this repository, for you only (`.claude/settings.local.json`) |
+| `user` (default) | Enabled in all your projects |
 
-### Update
+Suggestion: `cdebray-realisations` in `user` scope, the others per project. Every enabled skill adds its description to the context, so enable only what you use.
+
+Restart Claude Code after installing.
+
+### 3. Use
+
+Call a skill with its plugin prefix (`/cdebray-git:pr`) or just ask ("crée un ticket pour ça"). `/plugin` shows what is installed and lets you configure or disable it.
+
+## Per-project configuration
+
+`cdebray-git` and `cdebray-project` read `.claude/project.json` in the repository. Commit it.
+
+```json
+{
+  "git": {
+    "base_branch": "develop",
+    "prod_branch": "main"
+  },
+  "github": {
+    "repo": "owner/repo",
+    "project_owner": "owner",
+    "project_number": 3,
+    "default_column": "Backlog"
+  }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `git.base_branch` | Target of feature PRs. Set it to `main` if there is no staging branch |
+| `git.prod_branch` | Production branch |
+| `github.repo` | Repository receiving issues |
+| `github.project_owner` / `project_number` | From the URL `github.com/users/<owner>/projects/<number>` (or `/orgs/`). `null` number = no project |
+| `github.default_column` | Value of the `Status` field for new issues |
+
+The file is optional: the skills deduce what they can and offer to write it.
+
+`cdebray-communications` and `cdebray-realisations` use the plugins' `userConfig` instead (`/plugin` or `/config`). Those values are per user, identical across projects.
+
+## Update
 
 ```bash
 claude plugin marketplace update cdebray
-claude plugin update <plugin-name>@cdebray
+claude plugin update <plugin-name>@cdebray --scope <scope used at install>
+```
+
+## Test a change before pushing
+
+```bash
+claude plugin validate .                          # marketplace and manifests
+claude --plugin-dir ./plugins/cdebray-git         # loads the local plugin for one session
+python3 -m unittest discover -s plugins/cdebray-git/tests
 ```
 
 ## Adding a new plugin to this monorepo
 
 1. Create `plugins/<plugin-name>/` with its structure (`.claude-plugin/plugin.json`,
    `skills/`, `README.md`)
-2. Add an entry in `marketplace.json` (`name`, `source`, `description`)
+2. Add an entry in `.claude-plugin/marketplace.json` (`name`, `source`, `description`)
 3. Bump the version in the plugin's own `plugin.json` — not in the other plugins' files
 
 ## Versioning

@@ -7,7 +7,7 @@ MCP-powered for the business-documentation skill — requires at least one of th
 
 | Skill | Role | Trigger |
 |---|---|:---:|
-| `/pr-communication` | Generates a markdown deployment message for business users from a GitHub PR or GitLab MR release. Reads Patch note sections from linked PRs/MRs and copies the message to the clipboard. | Manual |
+| `/pr-communication` | Generates a deployment message (Teams HTML or markdown) for business users from a GitHub PR or GitLab MR release. Reads Patch note sections from linked PRs/MRs. | Manual |
 | `/business-documentation` | Documents a business rule in Outline or Notion using the project template. Fetches the template, fills its sections from the conversation, then creates or updates a page under the configured business-rules folder. | Manual |
 
 ---
@@ -19,7 +19,7 @@ MCP-powered for the business-documentation skill — requires at least one of th
 | Key | Role |
 |---|---|
 | `git_platform` | Platform used for PRs/MRs: `auto` (detect from URL or remote), `github` (force gh CLI), `gitlab` (force glab CLI) |
-| `deployment_message_template_path` | Absolute path to the markdown file used as the deployment message template. The skill reads this file and fills it with the compiled changes. **Required** for the `pr-communication` skill. |
+| `deployment_message_template_path` | Absolute path to a markdown or HTML template for the deployment message. Empty = bundled Teams template (`templates/teams-deployment.html`, in French). |
 
 ### Business documentation (Outline)
 
@@ -41,7 +41,7 @@ At least one platform must be configured. If both are set, the skill asks which 
 
 ## Prerequisites
 
-- **`pr-communication`**: `gh` (GitHub) or `glab` (GitLab) CLI installed and authenticated. A markdown template file at the path configured in `deployment_message_template_path`.
+- **`pr-communication`**: `gh` (GitHub) or `glab` (GitLab) CLI installed and authenticated.
 - **`business-documentation` — Outline**: MCP server `outline` configured (base URL + `OUTLINE_API_KEY`) and both Outline keys above set.
 - **`business-documentation` — Notion**: MCP server `notion` configured (`NOTION_API_KEY`) and both Notion keys above set.
 
@@ -51,7 +51,7 @@ Keys are set via `/plugin` → project concerned.
 
 ## Installation
 
-This plugin lives in the [`cdebray-claude-plugins`](../../README.md) monorepo. See
+This plugin lives in the [`cdebray-skills`](../../README.md) monorepo. See
 the root README for marketplace registration. Once registered:
 
 ```bash
@@ -66,7 +66,7 @@ claude plugin install cdebray-communications@cdebray
 
 ### After installation
 
-On first launch, Claude Code shows a wizard for each `userConfig` field. Values are saved in `.claude/settings.json`.
+On first launch, Claude Code shows a wizard for each `userConfig` field. Values are saved in your user settings (`~/.claude/settings.json`), so they are the same in every project.
 
 To change them later: type `/plugin` in Claude Code → select `cdebray-communications`.
 

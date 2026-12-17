@@ -1,7 +1,7 @@
 {
   "name": "cdebray-communications",
   "description": "Plugin for generating business communications from PRs/MRs and documenting business rules.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Christopher Debray"
   },
@@ -39,7 +39,7 @@
     "deployment_message_template_path": {
       "type": "string",
       "title": "Deployment message template file",
-      "description": "Absolute path to the markdown file used as the deployment message template (e.g. '/home/user/templates/deployment.md'). The skill reads this file and fills it with the compiled changes. Required for the pr-communication skill.",
+      "description": "Absolute path to the markdown file used as the deployment message template (e.g. '/home/user/templates/deployment.md'). Empty = bundled Teams HTML template.",
       "default": ""
     }
   }

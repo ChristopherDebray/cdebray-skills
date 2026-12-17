@@ -1,0 +1,8 @@
+{
+  "name": "cdebray-project",
+  "description": "Project management: structured GitHub issues added to the repository's GitHub Project.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Christopher Debray"
+  }
+}

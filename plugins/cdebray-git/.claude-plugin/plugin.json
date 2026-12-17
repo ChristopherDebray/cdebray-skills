@@ -1,0 +1,8 @@
+{
+  "name": "cdebray-git",
+  "description": "Git flow conventions, pull requests, production release PRs and a guard hook against dangerous git commands.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Christopher Debray"
+  }
+}
