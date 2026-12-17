@@ -1,7 +1,7 @@
 {
-  "name": "cdebray-skills",
+  "name": "cdebray-realisations",
   "description": "Plugin to document professional realisations and generate CV update proposals. Supports Obsidian and Notion.",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": {
     "name": "Christopher Debray"
   },

@@ -1,6 +1,6 @@
 ---
 name: pr-communication
-description: Generates a markdown deployment message for business users from a GitHub PR or GitLab MR release. Reads Patch note sections from linked PRs/MRs and copies the message to the clipboard.
+description: Generates a deployment message (Teams HTML or markdown) for business users from a GitHub PR or GitLab MR release. Reads Patch note sections from linked PRs/MRs.
 ---
 
 ## Trigger
@@ -62,7 +62,7 @@ Section `## Patch note` or `### Patch note` in the body.
 
 ### 3. Extract linked PRs/MRs
 
-From the `### Links` or `## 🔗 Links` section in the body.
+From the `Links` / `Liens` section of the body (`## 🔗 Liens`, `### 🔗 Liens`, `## 🔗 Links`, `### Links`).
 
 ---
 
@@ -98,31 +98,33 @@ Categorize: New features, Fixes, Performance, Security, Infra.
 
 ### 7. Load the message template
 
-Read the template from `${user_config.deployment_message_template_path}`:
+Configured path: `${user_config.deployment_message_template_path}`
 
-```bash
-cat "${user_config.deployment_message_template_path}"
-```
+- Path set: read that file with the Read tool. If it does not exist, stop and say so.
+- Path empty: use the bundled Teams template, `${CLAUDE_PLUGIN_ROOT}/templates/teams-deployment.html`.
 
-- If the path is set and the file exists → use it as the template.
-- If the path is empty or the file does not exist → stop and ask the user to configure `deployment_message_template_path` in the plugin settings with a valid path to their template file.
-
-Write the deployment message by filling in the template with the compiled changes from step 6. Respect the structure, tone, and placeholders defined in the template file.
+Fill the template with the changes from step 6, keeping its structure, tone and placeholders.
 
 ---
 
-### 8. Copy to clipboard
+### 8. Write and display the message
 
-```bash
-# X11
-printf '%s' "<message>" | xclip -selection clipboard
-# Wayland
-printf '%s' "<message>" | wl-copy
-```
+Write the message to a new temporary file (`mktemp`), `.html` or `.md` like the template, and show it in the conversation for review.
+
+Teams does not render pasted markdown, but keeps the formatting of `text/html` content. For an HTML message, use only `<p>`, `<b>`, `<ul>`, `<li>`, `<br>`, and escape `&`, `<`, `>` in the content.
 
 ---
 
-### 9. Display the message in the conversation for review.
+### 9. Clipboard
+
+Do not touch the clipboard unless the user asks. Give them the command, and run it only on request:
+
+```bash
+# HTML (Teams)
+wl-copy --type text/html < <file>                      # Wayland
+xclip -selection clipboard -t text/html < <file>       # X11
+# Markdown: same commands without the type option
+```
 
 ---
 
