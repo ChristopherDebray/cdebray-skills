@@ -33,7 +33,7 @@
     {
       "name": "cdebray-qualif",
       "source": "./plugins/cdebray-qualif",
-      "description": "Qualifies GitHub issues before development: established facts, open questions and pending decisions.",
+      "description": "Qualifies GitHub issues before development: established facts, open questions, pending decisions and technical impact.",
       "category": "productivity"
     }
   ]

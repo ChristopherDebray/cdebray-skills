@@ -9,7 +9,7 @@ multiple plugins installable independently via the same marketplace.
 |---|---|---|
 | [`cdebray-git`](./plugins/cdebray-git) | Git flow, PRs, releases, git guard hook | `git-flow`, `pr`, `mep` |
 | [`cdebray-project`](./plugins/cdebray-project) | Project management | `github-issue` |
-| [`cdebray-qualif`](./plugins/cdebray-qualif) | Ticket qualification before development | `qualifier`, `retour-metier` |
+| [`cdebray-qualif`](./plugins/cdebray-qualif) | Ticket qualification before development | `qualifier`, `retour-metier`, `impact` |
 | [`cdebray-communications`](./plugins/cdebray-communications) | Deployment messages and business rules | `pr-communication`, `business-documentation` |
 | [`cdebray-realisations`](./plugins/cdebray-realisations) | Work log and CV proposals | `realisations`, `realisations-cv` |
 
