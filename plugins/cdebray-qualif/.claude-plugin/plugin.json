@@ -1,7 +1,7 @@
 {
   "name": "cdebray-qualif",
   "description": "Functional qualification of GitHub issues: what is established, what needs clarifying, what needs a decision and from whom.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Christopher Debray"
   }
