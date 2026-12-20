@@ -1,6 +1,6 @@
 {
   "name": "cdebray",
-  "description": "Personal Claude Code plugins: realisations, communications, git flow and project management.",
+  "description": "Personal Claude Code plugins: realisations, communications, git flow, project management and ticket qualification.",
   "owner": {
     "name": "Christopher Debray",
     "url": "https://github.com/ChristopherDebray"
@@ -28,6 +28,12 @@
       "name": "cdebray-project",
       "source": "./plugins/cdebray-project",
       "description": "Creates structured GitHub issues and adds them to a GitHub Project.",
+      "category": "productivity"
+    },
+    {
+      "name": "cdebray-qualif",
+      "source": "./plugins/cdebray-qualif",
+      "description": "Qualifies GitHub issues before development: established facts, open questions and pending decisions.",
       "category": "productivity"
     }
   ]
