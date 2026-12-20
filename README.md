@@ -9,6 +9,7 @@ multiple plugins installable independently via the same marketplace.
 |---|---|---|
 | [`cdebray-git`](./plugins/cdebray-git) | Git flow, PRs, releases, git guard hook | `git-flow`, `pr`, `mep` |
 | [`cdebray-project`](./plugins/cdebray-project) | Project management | `github-issue` |
+| [`cdebray-qualif`](./plugins/cdebray-qualif) | Ticket qualification before development | `qualifier` |
 | [`cdebray-communications`](./plugins/cdebray-communications) | Deployment messages and business rules | `pr-communication`, `business-documentation` |
 | [`cdebray-realisations`](./plugins/cdebray-realisations) | Work log and CV proposals | `realisations`, `realisations-cv` |
 
@@ -96,7 +97,7 @@ The `git` section of `.claude/project.json` is then not needed.
 
 ## Per-project configuration
 
-`cdebray-git` and `cdebray-project` read `.claude/project.json` in the repository. Commit it.
+`cdebray-git`, `cdebray-project` and `cdebray-qualif` read `.claude/project.json` in the repository. Commit it.
 
 ```json
 {
