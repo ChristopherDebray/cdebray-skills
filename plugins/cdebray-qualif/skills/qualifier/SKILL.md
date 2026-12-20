@@ -34,6 +34,8 @@ Lire les tickets liés seulement s'ils sont nécessaires pour comprendre le beso
 
 Chercher `~/.claude/qualif/<owner>/<repo>/<numéro>.md`. S'il existe, c'est une requalification : comparer le ticket actuel à la copie conservée et reprendre chaque point ouvert.
 
+Le fichier peut contenir un retour métier (`cdebray-qualif:retour-metier`). Ce qu'il marque « confirmé » est établi, avec l'échange pour source. Ce qu'il marque « contredit » ou « nouveau » reste à arbitrer tant que le ticket ou la PO ne tranche pas.
+
 ### 3. Classer
 
 | Catégorie | Critère |

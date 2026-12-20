@@ -5,8 +5,9 @@ Functional qualification of tickets before development. Skills are written in Fr
 | Command | Role |
 |---|---|
 | `/cdebray-qualif:qualifier 123` | Sorts a GitHub issue into established / to clarify / to decide, with a named owner for each open point, and drafts a message for the PO |
+| `/cdebray-qualif:retour-metier 123` | Compares raw notes from a business exchange with the issue (confirmed / contradicted / new / unanswered) and drafts a report for the PO |
 
-The skill never edits or comments on the issue. Each analysis is kept in `~/.claude/qualif/<owner>/<repo>/<number>.md`, outside the repository, so a second run shows what changed.
+The skills never edit or comment on the issue. Each analysis is kept in `~/.claude/qualif/<owner>/<repo>/<number>.md`, outside the repository, so a second run shows what changed.
 
 ## Configuration
 
